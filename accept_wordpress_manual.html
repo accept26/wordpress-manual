@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WordPress公開マニュアル｜Accept International</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      background: #f7f6f2;
+      color: #2d2d2d;
+      line-height: 1.8;
+      padding: 40px 20px;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .header {
+      background: #3a7ca5;
+      color: white;
+      padding: 32px 40px;
+      border-radius: 12px;
+      margin-bottom: 36px;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .header p {
+      font-size: 14px;
+      opacity: 0.85;
+    }
+    .section {
+      background: white;
+      border-radius: 12px;
+      padding: 32px 40px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .section h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #3a7ca5;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e8f0f7;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-badge {
+      background: #3a7ca5;
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .step-list {
+      counter-reset: steps;
+      list-style: none;
+    }
+    .step-list li {
+      counter-increment: steps;
+      padding: 14px 0 14px 52px;
+      border-bottom: 1px solid #f0eeea;
+      position: relative;
+      font-size: 15px;
+    }
+    .step-list li:last-child { border-bottom: none; }
+    .step-list li::before {
+      content: counter(steps);
+      position: absolute;
+      left: 0;
+      top: 14px;
+      width: 32px;
+      height: 32px;
+      background: #e8f0f7;
+      color: #3a7ca5;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-list li strong {
+      display: block;
+      color: #1a1a1a;
+      margin-bottom: 4px;
+    }
+    .step-list li span {
+      font-size: 13px;
+      color: #666;
+    }
+    .prompt-box {
+      background: #1e1e2e;
+      color: #cdd6f4;
+      border-radius: 10px;
+      padding: 24px 28px;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.9;
+      position: relative;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .copy-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: #3a7ca5;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .copy-btn:hover { background: #2d6290; }
+    .copy-btn.copied { background: #4caf7d; }
+    .highlight { color: #f9e2af; font-weight: 600; }
+    .note-box {
+      background: #fff8e6;
+      border-left: 4px solid #f0a500;
+      border-radius: 0 8px 8px 0;
+      padding: 14px 18px;
+      margin-top: 16px;
+      font-size: 13px;
+      color: #5a4a00;
+    }
+    .note-box strong { display: block; margin-bottom: 4px; }
+    .rule-list {
+      list-style: none;
+      padding: 0;
+    }
+    .rule-list li {
+      padding: 10px 0 10px 24px;
+      border-bottom: 1px solid #f0eeea;
+      font-size: 14px;
+      position: relative;
+    }
+    .rule-list li:last-child { border-bottom: none; }
+    .rule-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #4caf7d;
+      font-weight: 700;
+    }
+    .tag { 
+      display: inline-block;
+      background: #e8f0f7;
+      color: #3a7ca5;
+      font-size: 11px;
+      font-family: monospace;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin: 0 2px;
+    }
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #999;
+      margin-top: 16px;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      border-radius: 8px;
+      border: 2px solid #3a7ca5;
+      background: white;
+      color: #3a7ca5;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: #3a7ca5;
+      color: white;
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>📄 WordPress公開マニュアル</h1>
+    <p>Accept International ｜ Claudeを使ったWordPress記事作成手順</p>
+  </div>
+
+  <div class="note-box" style="margin-bottom:24px; font-size:14px; padding: 18px 22px;">
+    <strong>⚠️ 重要：このマニュアルを使う前に必ず確認してください</strong>
+    一般公開しない記事（内部資料・機密情報・個人情報を含む内容など）には、この手法は使わないでください。AIには一般公開する記事のみ入力するようにしてください。
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('ambassador', this)">アンバサダーの声</button>
+    <button class="tab-btn" onclick="switchTab('palestine', this)">パレスチナ特設ページ</button>
+    <button class="tab-btn" onclick="switchTab('activity', this)">活動報告</button>
+    <button class="tab-btn" onclick="switchTab('event', this)">イベント</button>
+    <button class="tab-btn" onclick="switchTab('news', this)">ニュース</button>
+    <button class="tab-btn" onclick="switchTab('column', this)">コラム</button>
+  </div>
+
+  <!-- ===== TAB: アンバサダーの声 ===== -->
+  <div class="tab-content active" id="tab-ambassador">
+
+  <!-- STEP BY STEP -->
+  <div class="section">
+    <h2><span class="step-badge">手順</span> 全体の流れ</h2>
+    <ol class="step-list">
+      <li>
+        <strong>Googleドキュメント or Wordで原稿を用意する</strong>
+        <span>インタビュー原稿が完成した状態であればOK。写真は別途WordPressにアップロード済みであること。</span>
+      </li>
+      <li>
+        <strong>原稿をdocx（Word形式）でダウンロードする</strong>
+        <span>Googleドキュメントの場合：ファイル → ダウンロード → Microsoft Word（.docx）</span>
+      </li>
+      <li>
+        <strong>Claude.ai（無料）を開く</strong>
+        <span><a href="https://claude.ai" target="_blank">https://claude.ai</a> にアクセス。アカウント登録は無料。</span>
+      </li>
+      <li>
+        <strong>下のプロンプトをコピーしてClaude.aiに貼り付け、docxファイルを添付して送信する</strong>
+        <span>「プロンプトをコピー」ボタンを押してClaude.aiに貼り付け、チャット入力欄のクリップマークからdocxを添付してそのまま送信。</span>
+      </li>
+      <li>
+        <strong>Claudeで出力されたHTMLをWordPressに貼り付ける</strong>
+        <span>WordPressの投稿編集画面にてコードを貼り付け。</span>
+      </li>
+      <li>
+        <strong>WordPressのコードにて、写真のパスを差し替える。</strong>
+        <span>各写真について、WordPressの「Add media」から写真を差し替える。</span>
+      </li>
+      <li>
+        <strong>WordPressにてpreviewボタンを確認し、修正・公開する</strong>
+        <span>タイトルやサムネイル設定など、コーディング以外で実施することを忘れないよう注意。</span>
+      </li>
+    </ol>
+  </div>
+
+  <!-- PROMPT TEMPLATE -->
+  <div class="section">
+    <h2><span class="step-badge">プロンプト</span> Claudeへの指示文（コピーして使用）</h2>
+    <div style="position:relative;">
+      <div class="prompt-box" id="prompt-ambassador">添付のdocxファイルを、以下のルールに従ってWordPress用のHTMLコードに変換してください。
+
+<span class="highlight">【構造ルール】</span>
+・全体を &lt;div class="section-1"&gt;&lt;div class="l-container__narrow"&gt; で囲む
+・タイトルは &lt;h1&gt;Vol.XX　○○ ○○ さん&lt;/h1&gt;
+・日付は &lt;p&gt;&lt;div align=right&gt;YYYY年M月D日&lt;/div&gt;&lt;/p&gt;&lt;br&gt;
+・導入文の後に &lt;div class="phrase"&gt;&lt;div class="phrase"&gt; を開く
+
+<span class="highlight">【写真ルール】</span>
+・冒頭サムネ写真：キャプションなし。&lt;div class="photo"&gt;&lt;img src="【画像URL】" alt="" /&gt;&lt;/div&gt;
+・記事中の写真：キャプションあり。&lt;div class="photo"&gt;&lt;img src="【画像URL】" alt="" /&gt;&lt;p style="text-align:center"&gt;▲キャプション&lt;/p&gt;&lt;/div&gt;
+・写真の位置は原稿の「▲キャプション」の記載箇所に忠実に配置する
+・画像URLは /wp-content/uploads/YYYY/MM/【ファイル名】 の形式でプレースホルダーにする
+
+<span class="highlight">【質問・回答ルール】</span>
+・質問文は &lt;p class="question"&gt;&lt;strong&gt; 質問文 &lt;/strong&gt;&lt;/p&gt;
+・質問文内の改行は &lt;br&gt;&lt;br&gt; を使う
+・回答の段落区切りは &lt;br&gt;&lt;br&gt; を使う
+・回答の最後の段落は &lt;br&gt; 1つで終わる
+
+<span class="highlight">【末尾ルール】</span>
+・&lt;/div&gt;&lt;!-- /phrase --&gt; で本文を閉じる
+・担当者のコメント・読者へのメッセージは &lt;hr&gt; で区切り &lt;p&gt; タグで囲む
+・最後は &lt;/div&gt;&lt;!-- /l-container__narrow --&gt;&lt;/div&gt;&lt;!-- /section-1 --&gt; で閉じる
+
+<span class="highlight">【サンプルコード（このコード構造に必ず従ってください）】</span>
+&lt;div class="section-1"&gt;
+  &lt;div class="l-container__narrow"&gt;
+    &lt;h1&gt;Vol.76　前原 本光 さん&lt;/h1&gt;
+    &lt;p&gt;&lt;div align=right&gt;2026年5月31日&lt;/div&gt;&lt;/p&gt;
+    &lt;br&gt;
+私たちの活動を継続的に支えていただいているアクセプト・アンバサダーの声を紹介する本コーナー。&lt;br&gt;&lt;br&gt;「アンバサダーの声」第76弾は、世界各地でアーティストとして活動をされている前原　本光（まえはら もとみつ）さんです。
+&lt;div class="phrase"&gt;
+&lt;div class="photo"&gt; &lt;img src="/wp-content/uploads/2026/03/voice76samune.jpg" alt=""  /&gt;&lt;/div&gt;
+&lt;div class="phrase"&gt;
+&lt;p class="question"&gt;&lt;strong&gt; 前原さん、この度はインタビューへのご協力ありがとうございます！まず、ご出身や現在のお仕事について教えてください。 &lt;/strong&gt;&lt;/p&gt;
+絵本作家・音楽家として活動しているMotomitsu Maehara（前原本光）です。&lt;br&gt;&lt;br&gt;
+私自身、パリに移住した当初はフランス語が全く話せませんでした。&lt;br&gt;&lt;br&gt;
+この絵本は、フランスで「困難地域」とされる地域に暮らす子どもたちへの推薦図書として選出されています。&lt;br&gt;&lt;br&gt;
+&lt;div class="photo"&gt;&lt;img src="/wp-content/uploads/2026/03/photo1.jpg" alt=""  /&gt;&lt;p style="text-align:center"&gt; ▲フランスの「困難地域」の推薦図書に選ばれた絵本&lt;br&gt;『LES OISEAUX MUSICIENS』（鳥の音楽家） &lt;/p&gt; &lt;/div&gt;
+&lt;p class="question"&gt;&lt;strong&gt; アンバサダーになっていただいたのは、どんなきっかけでしたか？&lt;br&gt;&lt;br&gt;続けている理由も教えてください。 &lt;/strong&gt;&lt;/p&gt;
+アクセプトインターナショナルを知ったきっかけは、Instagramで目にした「憎しみの連鎖をほどく」という言葉でした。&lt;br&gt;&lt;br&gt;
+アンバサダーを続けている理由も同じです。&lt;br&gt;
+&lt;/div&gt;
+&lt;!-- /phrase --&gt;
+&lt;hr style="border:0;border-top:4px solid #E6E4CE;"&gt;
+&lt;p&gt;
+前原様、今回はお忙しいところインタビューにご協力いただきありがとうございました。&lt;br&gt;&lt;br&gt;
+インタビュー担当：南部壮太郎
+&lt;/p&gt;
+&lt;hr style="border:0;border-top:4px solid #E6E4CE;"&gt;
+&lt;p&gt;&lt;strong&gt;【読者の皆様へ】&lt;/strong&gt;&lt;br&gt;
+政府の意向に左右されない私たち独自の活動は、毎月1,500円から活動にご参加いただける「アクセプト・アンバサダー」をはじめとした皆様からのご支援があってこそ成り立っています。&lt;br&gt;&lt;br&gt;
+皆様とともに、この日本から挑戦していくことができれば大変幸甚です。
+&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;!-- /l-container__narrow --&gt;
+&lt;/div&gt;
+&lt;!-- /section-1 --&gt;
+
+【その他】
+・絶対に文章は原案（添付するWord）から変更しないこと
+・コードのみ出力してください（説明文は不要）</div>
+      <button class="copy-btn" onclick="copyPrompt('prompt-ambassador', this)">コピー</button>
+    </div>
+    <div class="note-box">
+      <strong>⚠️ 写真URLについて</strong>
+      変換後のHTMLには画像URLが <code>/wp-content/uploads/YYYY/MM/ファイル名</code> の形でプレースホルダーとして入ります。WordPressにアップロード済みの実際のURLに手動で差し替えてください。
+    </div>
+  </div>
+
+  <!-- RULES SUMMARY -->
+  <div class="section">
+    <h2><span class="step-badge">ルール</span> HTMLコード構造のポイント</h2>
+    <ul class="rule-list">
+      <li>冒頭サムネ写真は<span class="tag">class="photo"</span>のみ・キャプションなし</li>
+      <li>記事中の写真は<span class="tag">class="photo"</span>＋<span class="tag">p style="text-align:center"</span>のキャプションあり</li>
+      <li>質問文は<span class="tag">class="question"</span>＋<span class="tag">strong</span>で囲む</li>
+      <li>質問文が複数段落になる場合は<span class="tag">&lt;br&gt;&lt;br&gt;</span>で改行</li>
+      <li>回答段落の区切りは<span class="tag">&lt;br&gt;&lt;br&gt;</span>、最後の段落は<span class="tag">&lt;br&gt;</span>1つ</li>
+      <li>本文全体は<span class="tag">&lt;/div&gt;&lt;!-- /phrase --&gt;</span>で閉じる</li>
+      <li>担当者コメントと読者へのメッセージは<span class="tag">&lt;hr&gt;</span>で区切る</li>
+    </ul>
+  </div>
+
+  </div><!-- /tab-ambassador -->
+
+  <!-- ===== TAB: パレスチナ特設ページ ===== -->
+  <div class="tab-content" id="tab-palestine">
+
+  <!-- STEP BY STEP -->
+  <div class="section">
+    <h2><span class="step-badge">手順</span> 全体の流れ</h2>
+    <ol class="step-list">
+      <li>
+        <strong>Googleドキュメント or Wordで原稿を用意する</strong>
+        <span>活動報告・更新情報の原稿が完成した状態であればOK。写真は別途WordPressにアップロード済みであること。</span>
+      </li>
+      <li>
+        <strong>原稿をdocx（Word形式）でダウンロードする</strong>
+        <span>Googleドキュメントの場合：ファイル → ダウンロード → Microsoft Word（.docx）</span>
+      </li>
+      <li>
+        <strong>Claude.ai（無料）を開く</strong>
+        <span><a href="https://claude.ai" target="_blank">https://claude.ai</a> にアクセス。アカウント登録は無料。</span>
+      </li>
+      <li>
+        <strong>下のプロンプトをコピーしてClaude.aiに貼り付け、docxファイルを添付して送信する</strong>
+        <span>「プロンプトをコピー」ボタンを押してClaude.aiに貼り付け、チャット入力欄のクリップマークからdocxを添付してそのまま送信。</span>
+      </li>
+      <li>
+        <strong>Claudeで出力されたHTMLをWordPressに貼り付ける</strong>
+        <span>WordPressの投稿編集画面にてコードを貼り付け。</span>
+      </li>
+      <li>
+        <strong>WordPressのコードにて、写真のパスを差し替える。</strong>
+        <span>各写真について、WordPressの「Add media」から写真を差し替える。</span>
+      </li>
+      <li>
+        <strong>WordPressにてpreviewボタンを確認し、修正・公開する</strong>
+        <span>タイトルやサムネイル設定など、コーディング以外で実施することを忘れないよう注意。</span>
+      </li>
+    </ol>
+  </div>
+
+  <!-- PROMPT TEMPLATE -->
+  <div class="section">
+    <h2><span class="step-badge">プロンプト</span> Claudeへの指示文（コピーして使用）</h2>
+    <div style="position:relative;">
+      <div class="prompt-box" id="prompt-palestine">添付のdocxファイルを、以下のルールに従ってWordPress用のHTMLコードに変換してください。
+
+<span class="highlight">【構造ルール】</span>
+・&lt;p&gt;タグで本文をブロックごとに囲む
+・見出しは &lt;h3&gt;見出しテキスト&lt;/h3&gt;
+・段落区切りは &lt;br&gt;&lt;br&gt; を使う
+・最後の段落は &lt;br&gt; 1つで終わる
+
+<span class="highlight">【写真ルール】</span>
+・写真は &lt;div class="update-article__content--img"&gt;&lt;img src="【画像URL】" alt="" /&gt;&lt;/div&gt;
+・キャプションは不要
+・写真の位置は原稿の写真挿入箇所に忠実に配置する（&lt;/p&gt; の外に置く）
+・画像URLは /wp-content/uploads/YYYY/MM/【ファイル名】 の形式でプレースホルダーにする
+
+<span class="highlight">【強調ルール】</span>
+・太字は &lt;b&gt;テキスト&lt;/b&gt;
+・イタリックは &lt;em&gt;テキスト&lt;/em&gt;
+・原稿の強調・引用の書式をそのまま反映する
+
+<span class="highlight">【サンプルコード（このコード構造に必ず従ってください）】</span>
+&lt;p&gt;
+パレスチナ内の分断を乗り越え、団結して新たな和平への道筋を見出していくことを目指した対話会合。&lt;br&gt;&lt;br&gt;
+これまでもガザの若手リーダーを含めて開催してきましたが、今回はガザの若者たちを中心に対話を行うべく、ハイブリッド会合を行いました。
+&lt;/p&gt;
+&lt;div class="update-article__content--img"&gt;
+&lt;img src="/wp-content/uploads/2025/12/photo1.jpg" alt=""  /&gt;
+&lt;/div&gt;
+&lt;p&gt;
+このハイブリッド会合は事前の調整や議論を経て実現しました。&lt;br&gt;&lt;br&gt;
+当日は約45名の若者（19〜33歳）がガザ市内とオンラインから参加し、様々な声を聞くことができました。
+&lt;/p&gt;
+&lt;h3&gt;アジェンダ①：今、パレスチナ内や国際社会の重要な意思決定者にどのような声を届けたいか&lt;/h3&gt;
+&lt;p&gt;
+各国政府や国際社会においてパレスチナ問題が語られる際、現場の声を聞かずして本質的な解決はなし得ません。&lt;br&gt;&lt;br&gt;
+「&lt;b&gt;私たちは夢や目標を持つ人間なのです&lt;/b&gt;」（文学専攻の大学生・女性）&lt;br&gt;&lt;br&gt;
+&lt;em&gt;「若者たちが自由に考えを話し、よりよい解決策を考えるための安全な場を整えてほしいと思っています。&lt;/em&gt;
+&lt;/p&gt;
+&lt;div class="update-article__content--img"&gt;
+&lt;img src="/wp-content/uploads/2025/12/photo2.jpg" alt=""  /&gt;
+&lt;/div&gt;
+
+【その他】
+・絶対に文章は原案（添付するWord）から変更しないこと
+・コードのみ出力してください（説明文は不要）</div>
+      <button class="copy-btn" onclick="copyPrompt('prompt-palestine', this)">コピー</button>
+    </div>
+    <div class="note-box">
+      <strong>⚠️ 写真URLについて</strong>
+      変換後のHTMLには画像URLが <code>/wp-content/uploads/YYYY/MM/ファイル名</code> の形でプレースホルダーとして入ります。WordPressにアップロード済みの実際のURLに手動で差し替えてください。
+    </div>
+  </div>
+
+  <!-- RULES SUMMARY -->
+  <div class="section">
+    <h2><span class="step-badge">ルール</span> HTMLコード構造のポイント</h2>
+    <ul class="rule-list">
+      <li>本文ブロックは<span class="tag">&lt;p&gt;</span>タグで囲む</li>
+      <li>見出しは<span class="tag">&lt;h3&gt;</span>を使用（<span class="tag">&lt;p&gt;</span>の外に置く）</li>
+      <li>写真は<span class="tag">class="update-article__content--img"</span>で囲む・キャプションなし</li>
+      <li>写真は<span class="tag">&lt;/p&gt;</span>の外（ブロックとブロックの間）に配置する</li>
+      <li>太字は<span class="tag">&lt;b&gt;</span>、イタリックは<span class="tag">&lt;em&gt;</span></li>
+      <li>段落区切りは<span class="tag">&lt;br&gt;&lt;br&gt;</span>、最後の段落は<span class="tag">&lt;br&gt;</span>1つ</li>
+    </ul>
+  </div>
+
+  </div><!-- /tab-palestine -->
+
+  <!-- ===== TAB: 活動報告 ===== -->
+  <div class="tab-content" id="tab-activity">
+
+  <div class="section">
+    <h2><span class="step-badge">手順</span> 全体の流れ</h2>
+    <ol class="step-list">
+      <li>
+        <strong>Googleドキュメント or Wordで原稿を用意する</strong>
+        <span>活動報告の原稿が完成した状態であればOK。写真は別途WordPressにアップロード済みであること。</span>
+      </li>
+      <li>
+        <strong>原稿をdocx（Word形式）でダウンロードする</strong>
+        <span>Googleドキュメントの場合：ファイル → ダウンロード → Microsoft Word（.docx）</span>
+      </li>
+      <li>
+        <strong>Claude.ai（無料）を開く</strong>
+        <span><a href="https://claude.ai" target="_blank">https://claude.ai</a> にアクセス。アカウント登録は無料。</span>
+      </li>
+      <li>
+        <strong>下のプロンプトをコピーしてClaude.aiに貼り付け、docxファイルを添付して送信する</strong>
+        <span>「プロンプトをコピー」ボタンを押してClaude.aiに貼り付け、チャット入力欄のクリップマークからdocxを添付してそのまま送信。</span>
+      </li>
+      <li>
+        <strong>Claudeで出力されたHTMLをWordPressに貼り付ける</strong>
+        <span>WordPressの投稿編集画面にてコードを貼り付け。</span>
+      </li>
+      <li>
+        <strong>WordPressのコードにて、写真のパスを差し替える。</strong>
+        <span>各写真について、WordPressの「Add media」から写真を差し替える。</span>
+      </li>
+      <li>
+        <strong>WordPressにてpreviewボタンを確認し、修正・公開する</strong>
+        <span>タイトルやサムネイル設定など、コーディング以外で実施することを忘れないよう注意。</span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2><span class="step-badge">プロンプト</span> Claudeへの指示文（コピーして使用）</h2>
+    <div style="position:relative;">
+      <div class="prompt-box" id="prompt-activity">添付のdocxファイルを、以下のルールに従ってWordPress用のHTMLコードに変換してください。
+
+<span class="highlight">【全体構造ルール】</span>
+・全体を &lt;div class="section-1"&gt;&lt;div class="l-container__narrow"&gt; で囲む
+・カテゴリタグは &lt;div class="tab"&gt;活動報告&lt;/div&gt;
+・タイトルは &lt;div class="title"&gt;タイトルテキスト&lt;/div&gt;
+・年月は &lt;p&gt;［YYYY年M月］&lt;/p&gt;
+・アイキャッチ画像（冒頭）は &lt;img src="【画像URL】" alt="" /&gt;（divなし・直置き）
+・最後は &lt;/div&gt;&lt;!-- /l-container__narrow --&gt;&lt;/div&gt;&lt;!-- /section-1 --&gt; で閉じる
+
+<span class="highlight">【本文ルール】</span>
+・本文は &lt;p&gt;タグでブロックごとに囲む
+・段落区切りは &lt;br&gt;&lt;br&gt;、最後の段落は &lt;br&gt; 1つで終わる
+・見出しは &lt;h3 style="font-size:13pt;"&gt;見出しテキスト&lt;/h3&gt;（&lt;p&gt;の外に置く）
+・太字は &lt;strong&gt;テキスト&lt;/strong&gt;
+・色付き太字（緑系引用）は &lt;strong&gt;&lt;font color="#008080"&gt;テキスト&lt;/font&gt;&lt;/strong&gt;
+・赤字下線の注記は &lt;span style="color:#ff0000; text-decoration:underline;"&gt;テキスト&lt;/span&gt;
+・下線のみの注記は &lt;span style="text-decoration:underline;"&gt;テキスト&lt;/span&gt;
+・リンクは &lt;a href="URL"&gt;テキスト&lt;/a&gt;
+
+<span class="highlight">【写真ルール】</span>
+・本文中の写真：&lt;img src="【画像URL】" alt="" style="margin-bottom:10px;" /&gt;（&lt;p&gt;の外に直置き）
+・写真キャプションがある場合：写真の直後に &lt;p style="text-align:center"&gt;▲キャプション&lt;/p&gt;
+・複数写真が連続する場合はimgタグを並べてキャプションは最後にまとめる
+・画像URLは /wp-content/uploads/YYYY/MM/【ファイル名】 の形式でプレースホルダーにする
+
+<span class="highlight">【末尾ルール】</span>
+・末尾のアンバサダー向けメッセージ・アンケートは &lt;hr style="border:0;border-top:4px solid #E6E4CE;"&gt; で区切り &lt;p&gt; タグで囲む
+
+<span class="highlight">【サンプルコード（このコード構造に必ず従ってください）】</span>
+&lt;div class="section-1"&gt;
+  &lt;div class="l-container__narrow"&gt;
+    &lt;div class="tab"&gt;活動報告&lt;/div&gt;
+    &lt;div class="title"&gt;【ソマリア事業部】断食明け、仲間と囲む食事のひととき&lt;/div&gt;
+&lt;p&gt;［2026年3月］&lt;/p&gt;
+&lt;img src="/wp-content/uploads/2026/04/katudouhoukoku2604.jpg" alt=""  /&gt;
+&lt;p&gt;今月も温かなご支援を賜り、誠にありがとうございます。&lt;br&gt;
+ニュースレター担当の南部です。&lt;br&gt;&lt;br&gt;
+ソマリア事業部では、いわゆるテロ組織アル・シャバーブから若者たちが抜け出し、平和の担い手として社会に復帰するための取り組みを行っています。&lt;br&gt;&lt;br&gt;
+今回は、&lt;strong&gt;ラマダン期間中の取り組み&lt;/strong&gt;についてご報告いたします。&lt;/p&gt;
+&lt;p&gt;&lt;span style="color:#ff0000; text-decoration:underline;"&gt;※1)&lt;br&gt;アンバサダーの皆さまに向けた限定ブログのため、モザイクを外してお届けしております。&lt;/span&gt;
+&lt;br&gt;&lt;br&gt;&lt;span style="text-decoration:underline;"&gt;※2)&lt;br&gt;記事の最後にアンケートがございます。&lt;/span&gt;&lt;/p&gt;
+&lt;h3 style="font-size:13pt;"&gt;1．ラマダンとその投降に与える影響とは？&lt;/h3&gt;
+&lt;p&gt;ラマダンとはイスラム暦における9月を指す期間です。&lt;br&gt;&lt;br&gt;
+過去に投降したある若者は、次のように語っていました。&lt;br&gt;&lt;br&gt;
+&lt;strong&gt;&lt;font color="#008080"&gt;「組織の中では空腹に苦しむ日々で、心から休まる時間もありませんでした」。&lt;/font&gt;&lt;/strong&gt;&lt;/p&gt;
+&lt;img src="/wp-content/uploads/2026/04/photo1.jpg" alt="" style="margin-bottom:10px;" /&gt;
+&lt;p style="text-align:center"&gt;▲今回投降した若者&lt;/p&gt;
+&lt;img src="/wp-content/uploads/2026/04/photo2.jpg" alt="" style="margin-bottom:10px;" /&gt;
+&lt;img src="/wp-content/uploads/2026/04/photo3.jpg" alt="" style="margin-bottom:10px;" /&gt;
+&lt;p style="text-align:center"&gt;▲イフタールを楽しむ若者たち&lt;/p&gt;
+&lt;hr style="border:0;border-top:4px solid #E6E4CE;"&gt;
+&lt;p&gt;&lt;strong&gt;【アンバサダーの皆さまへ】&lt;/strong&gt;&lt;br&gt;
+今月も活動報告をお読みいただきありがとうございます。&lt;br&gt;&lt;br&gt;
+アンケートは&lt;a href="https://forms.gle/XXXXXXXX"&gt;こちら&lt;/a&gt;&lt;/p&gt;
+  &lt;/div&gt;&lt;!-- /l-container__narrow --&gt;
+&lt;/div&gt;&lt;!-- /section-1 --&gt;
+
+【その他】
+・絶対に文章は原案（添付するWord）から変更しないこと
+・コードのみ出力してください（説明文は不要）</div>
+      <button class="copy-btn" onclick="copyPrompt('prompt-activity', this)">コピー</button>
+    </div>
+    <div class="note-box">
+      <strong>⚠️ 写真URLについて</strong>
+      変換後のHTMLには画像URLが <code>/wp-content/uploads/YYYY/MM/ファイル名</code> の形でプレースホルダーとして入ります。WordPressにアップロード済みの実際のURLに手動で差し替えてください。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="step-badge">ルール</span> HTMLコード構造のポイント</h2>
+    <ul class="rule-list">
+      <li>冒頭アイキャッチ画像は<span class="tag">&lt;img&gt;</span>直置き（divなし）</li>
+      <li>本文中の写真も<span class="tag">&lt;img style="margin-bottom:10px;"&gt;</span>で直置き（&lt;p&gt;の外）</li>
+      <li>写真キャプションは<span class="tag">&lt;p style="text-align:center"&gt;</span>で写真直後に配置</li>
+      <li>複数写真が連続する場合はimgを並べてキャプションは最後にまとめる</li>
+      <li>見出しは<span class="tag">&lt;h3 style="font-size:13pt;"&gt;</span>（&lt;p&gt;の外）</li>
+      <li>緑色の引用テキストは<span class="tag">&lt;strong&gt;&lt;font color="#008080"&gt;</span>で囲む</li>
+      <li>赤字注記は<span class="tag">color:#ff0000; text-decoration:underline</span>のspanタグ</li>
+      <li>末尾アンケート等は<span class="tag">&lt;hr&gt;</span>で区切る</li>
+    </ul>
+  </div>
+
+  </div><!-- /tab-activity -->
+
+  <!-- ===== TAB: イベント ===== -->
+  <div class="tab-content" id="tab-event">
+
+  <div class="section">
+    <h2><span class="step-badge">手順</span> 全体の流れ</h2>
+    <ol class="step-list">
+      <li>
+        <strong>Googleドキュメント or Wordで原稿を用意する</strong>
+        <span>イベント告知の原稿が完成した状態であればOK。サムネイル画像は別途WordPressにアップロード済みであること。</span>
+      </li>
+      <li>
+        <strong>原稿をdocx（Word形式）でダウンロードする</strong>
+        <span>Googleドキュメントの場合：ファイル → ダウンロード → Microsoft Word（.docx）</span>
+      </li>
+      <li>
+        <strong>Claude.ai（無料）を開く</strong>
+        <span><a href="https://claude.ai" target="_blank">https://claude.ai</a> にアクセス。アカウント登録は無料。</span>
+      </li>
+      <li>
+        <strong>下のプロンプトをコピーしてClaude.aiに貼り付け、docxファイルを添付して送信する</strong>
+        <span>「プロンプトをコピー」ボタンを押してClaude.aiに貼り付け、チャット入力欄のクリップマークからdocxを添付してそのまま送信。</span>
+      </li>
+      <li>
+        <strong>Claudeで出力されたHTMLをWordPressに貼り付ける</strong>
+        <span>WordPressの投稿編集画面にてコードを貼り付け。</span>
+      </li>
+      <li>
+        <strong>WordPressのコードにて、写真のパスを差し替える。</strong>
+        <span>各写真について、WordPressの「Add media」から写真を差し替える。</span>
+      </li>
+      <li>
+        <strong>WordPressにてpreviewボタンを確認し、修正・公開する</strong>
+        <span>タイトルやサムネイル設定など、コーディング以外で実施することを忘れないよう注意。</span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2><span class="step-badge">プロンプト</span> Claudeへの指示文（コピーして使用）</h2>
+    <div style="position:relative;">
+      <div class="prompt-box" id="prompt-event">添付のdocxファイルを、以下のルールに従ってWordPress用のHTMLコードに変換してください。
+
+<span class="highlight">【全体構造ルール】</span>
+・全体を &lt;div class="section-1"&gt;&lt;div class="l-container__narrow"&gt; で囲む
+・カテゴリタグは &lt;div class="tab"&gt;イベント&lt;/div&gt;
+・サムネイル画像（冒頭）は &lt;img src="【画像URL】" alt="" /&gt;（divなし・直置き）
+・最後は &lt;/div&gt;&lt;!-- /l-container__narrow --&gt;&lt;/div&gt;&lt;!-- /section-1 --&gt; で閉じる
+
+<span class="highlight">【見出し・本文ルール】</span>
+・本文は &lt;p&gt;タグでブロックごとに囲む
+・大見出し（▼実施概要 など）は &lt;h1&gt;見出しテキスト&lt;/h1&gt;
+・中見出し（～イベント情報～、日時、対象者など）は &lt;h2&gt;見出しテキスト&lt;/h2&gt;
+・太字は &lt;strong&gt;テキスト&lt;/strong&gt;
+・段落内の改行は &lt;br&gt;
+
+<span class="highlight">【お申し込みボタンのルール】</span>
+・お申し込みリンクは見出しとして &lt;h2&gt;&lt;a id="event_CVbtn_middle" href="【フォームURL】"&gt;お申し込みはこちら&lt;/a&gt;&lt;/h2&gt;
+・記事の中ほどのボタンは id="event_CVbtn_middle"、最下部のボタンは id="event_CVbtn_bottom" とする
+・アンバサダー登録リンクは &lt;a href="https://accept-int.org/donate-lp/"&gt;こちら&lt;/a&gt;
+
+<span class="highlight">【画像URLについて】</span>
+・画像URLは /wp-content/uploads/YYYY/MM/【ファイル名】 の形式でプレースホルダーにする
+
+<span class="highlight">【サンプルコード（このコード構造に必ず従ってください）】</span>
+&lt;div class=&quot;section-1&quot;&gt;
+&lt;div class=&quot;l-container__narrow&quot;&gt;
+&lt;div class=&quot;tab&quot;&gt;イベント&lt;/div&gt;
+&lt;img src=&quot;/wp-content/uploads/2026/06/イベントサムネ.jpg&quot; alt=&quot;&quot;  /&gt;
+&lt;p&gt;アンバサダーのご登録がまだで参加ご希望の方は &lt;a href=&quot;https://accept-int.org/donate-lp/&quot;&gt;こちら&lt;/a&gt;よりアンバサダーの詳細をご確認ください。
+&lt;/p&gt;
+&lt;h2&gt;～イベント情報～&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;年に一度、アンバサダーの皆さまへ前年度の振り返りと今年度の展望についてご報告するアンバサダー・サミットを開催します！&lt;/strong&gt;
+&lt;/p&gt;
+&lt;p&gt;
+イベント当日は、海外・国内事業局の各職員から2025年度の活動の成果や直面した課題、2026年度の展望などをご共有いたします。
+&lt;/p&gt;
+&lt;p&gt;
+皆様のご参加をお待ちしております。
+&lt;/p&gt;
+&lt;h2&gt;&lt;a id=&quot;event_CVbtn_middle&quot; href=&quot;https://accept-int.org/2026-07-12-form&quot;&gt;お申し込みはこちら&lt;/a&gt;&lt;/h2&gt;
+&lt;h1&gt;▼実施概要&lt;/h1&gt;
+&lt;h2&gt;▷日時：2026年7月12日（日）13:00〜15:30（12:55〜受付）&lt;/h2&gt;
+&lt;p&gt;※代表・永井の海外でのスケジュールによって、開催日時が急遽変更となる可能性がございます。&lt;/p&gt;
+&lt;h2&gt;▷対象者：アクセプト・アンバサダー&lt;/h2&gt;
+&lt;h2&gt;▷実施方法：Zoomを用いたオンライン開催&lt;/h2&gt;
+&lt;h2&gt;▷参加費：無料&lt;/h2&gt;
+&lt;h2&gt;&lt;a id=&quot;event_CVbtn_bottom&quot; href=&quot;https://accept-int.org/2026-07-12-form&quot;&gt;お申し込みはこちら&lt;/a&gt;&lt;/h2&gt;
+&lt;p&gt;
+&lt;strong&gt;※当日Zoom参加のためには事前登録が必要です。&lt;/strong&gt;&lt;br&gt;
+※イベント開始直前までお申込みいただけます。&lt;br&gt;
+&lt;/p&gt;
+&lt;/div&gt;&lt;!-- /l-container__narrow --&gt;
+&lt;/div&gt;&lt;!-- /section-1 --&gt;
+
+【その他】
+・絶対に文章は原案（添付するWord）から変更しないこと
+・コードのみ出力してください（説明文は不要）</div>
+      <button class="copy-btn" onclick="copyPrompt('prompt-event', this)">コピー</button>
+    </div>
+    <div class="note-box">
+      <strong>⚠️ 画像URL・申し込みフォームURLについて</strong>
+      画像URLはプレースホルダーで入ります。WordPressにアップロード済みの実際のURLに差し替えてください。また、お申し込みフォームのURLも実際のものに差し替えてください。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="step-badge">ルール</span> HTMLコード構造のポイント</h2>
+    <ul class="rule-list">
+      <li>冒頭サムネイル画像は<span class="tag">&lt;img&gt;</span>直置き（divなし）</li>
+      <li>カテゴリタグは<span class="tag">&lt;div class="tab"&gt;イベント&lt;/div&gt;</span></li>
+      <li>大見出しは<span class="tag">&lt;h1&gt;</span>、中見出しは<span class="tag">&lt;h2&gt;</span></li>
+      <li>お申し込みボタンは<span class="tag">&lt;h2&gt;&lt;a id="event_CVbtn_..."&gt;</span>で作る</li>
+      <li>中ほどのボタンは<span class="tag">event_CVbtn_middle</span>、最下部は<span class="tag">event_CVbtn_bottom</span></li>
+      <li>本文ブロックは<span class="tag">&lt;p&gt;</span>、太字は<span class="tag">&lt;strong&gt;</span></li>
+    </ul>
+  </div>
+
+  </div><!-- /tab-event -->
+
+  <!-- ===== TAB: ニュース ===== -->
+  <div class="tab-content" id="tab-news">
+
+  <div class="section">
+    <h2><span class="step-badge">手順</span> 全体の流れ</h2>
+    <ol class="step-list">
+      <li>
+        <strong>Googleドキュメント or Wordで原稿を用意する</strong>
+        <span>ニュース告知の原稿が完成した状態であればOK。画像（図表など）は別途WordPressにアップロード済みであること。</span>
+      </li>
+      <li>
+        <strong>原稿をdocx（Word形式）でダウンロードする</strong>
+        <span>Googleドキュメントの場合：ファイル → ダウンロード → Microsoft Word（.docx）</span>
+      </li>
+      <li>
+        <strong>Claude.ai（無料）を開く</strong>
+        <span><a href="https://claude.ai" target="_blank">https://claude.ai</a> にアクセス。アカウント登録は無料。</span>
+      </li>
+      <li>
+        <strong>下のプロンプトをコピーしてClaude.aiに貼り付け、docxファイルを添付して送信する</strong>
+        <span>「プロンプトをコピー」ボタンを押してClaude.aiに貼り付け、チャット入力欄のクリップマークからdocxを添付してそのまま送信。</span>
+      </li>
+      <li>
+        <strong>Claudeで出力されたHTMLをWordPressに貼り付ける</strong>
+        <span>WordPressの投稿編集画面にてコードを貼り付け。</span>
+      </li>
+      <li>
+        <strong>WordPressのコードにて、写真のパスを差し替える。</strong>
+        <span>各写真について、WordPressの「Add media」から写真を差し替える。</span>
+      </li>
+      <li>
+        <strong>WordPressにてpreviewボタンを確認し、修正・公開する</strong>
+        <span>タイトルやサムネイル設定など、コーディング以外で実施することを忘れないよう注意。</span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2><span class="step-badge">プロンプト</span> Claudeへの指示文（コピーして使用）</h2>
+    <div style="position:relative;">
+      <div class="prompt-box" id="prompt-news">添付のdocxファイルを、以下のルールに従ってWordPress用のHTMLコードに変換してください。
+
+<span class="highlight">【全体構造ルール】</span>
+・全体を &lt;div class="section-1"&gt;&lt;div class="l-container__narrow"&gt; で囲む
+・カテゴリタグは &lt;div class="tab"&gt;ニュース&lt;/div&gt;
+・タイトルは &lt;div class="title"&gt;&lt;strong&gt;タイトルテキスト&lt;/strong&gt;&lt;/div&gt;
+・日付は &lt;div align=right&gt;&lt;p&gt;YYYY年M月D日&lt;/p&gt;&lt;/div&gt;
+・本文全体を &lt;div align=left&gt;&lt;font size="3"&gt; ～ &lt;/font&gt;&lt;/div&gt; で囲む
+・最後は &lt;/div&gt;&lt;!-- /l-container__narrow --&gt;&lt;/div&gt;&lt;!-- /section-1 --&gt; で閉じる
+
+<span class="highlight">【見出し・本文ルール】</span>
+・大見出し（セクション見出し）は &lt;h2 style="font-size: 1.6em;"&gt;見出しテキスト&lt;/h2&gt;
+・小見出し（番号付き項目など）は &lt;h3&gt;見出しテキスト&lt;/h3&gt;
+・本文は &lt;p&gt;タグでブロックごとに囲む
+・太字は &lt;strong&gt;テキスト&lt;/strong&gt;
+・段落内の改行は &lt;br&gt;
+
+<span class="highlight">【画像・リンクルール】</span>
+・画像は &lt;img src="【画像URL】" alt="" /&gt;（divなし・直置き）
+・画像URLは /wp-content/uploads/YYYY/MM/【ファイル名】 の形式でプレースホルダーにする
+・リンクは &lt;a href="URL"&gt;テキスト&lt;/a&gt;
+
+<span class="highlight">【よくあるご質問の書き方】</span>
+・Q&amp;Aは1つずつ &lt;p&gt; で囲む
+・&lt;p&gt;&lt;strong&gt;Q. 質問&lt;/strong&gt;&lt;br&gt;A. 回答&lt;/p&gt; の形にする
+
+<span class="highlight">【サンプルコード（このコード構造に必ず従ってください）】</span>
+&lt;div class=&quot;section-1&quot;&gt;
+&lt;div class=&quot;l-container__narrow&quot;&gt;
+&lt;div class=&quot;tab&quot;&gt;ニュース&lt;/div&gt;
+&lt;div class=&quot;title&quot;&gt;&lt;strong&gt;【実費ゼロ】従業員参加型のCSRプログラム「リユース・フォー・ピース」のご紹介&lt;/strong&gt;&lt;/div&gt;
+&lt;div align=right&gt;&lt;p&gt;2026年5月30日&lt;/p&gt;&lt;/div&gt;
+&lt;div align=left&gt;
+&lt;font size=&quot;3&quot;&gt;
+&lt;h2 style=&quot;font-size: 1.6em;&quot;&gt;リユース・フォー・ピース(R4P)の仕組み&lt;/h2&gt;
+&lt;p&gt;
+R4Pとは、企業が従業員様などから集めた不要品（本、服など）を不要品寄付サービスにご提供いただくプログラムです。
+&lt;/p&gt;
+&lt;img src=&quot;/wp-content/uploads/2026/05/R4P_仕組み.png&quot; alt=&quot;&quot;  /&gt;
+&lt;h2 style=&quot;font-size: 1.6em;&quot;&gt;リユース・フォー・ピース(R4P)に参加すると・・・&lt;/h2&gt;
+&lt;h3&gt;1. 実費や時間をかけずにSDGsへの貢献が可能&lt;/h3&gt;
+&lt;p&gt;
+社内で従業員様などから不要品を集めていただいたら、ご寄付をお申し込みいただき、あとは配送ドライバーによる集荷を待つだけです。&lt;strong&gt;送料無料で、実費や時間をかけずに&lt;/strong&gt;気軽に社会貢献できます。
+&lt;/p&gt;
+&lt;h3&gt;2. 従業員エンゲージメントの向上&lt;/h3&gt;
+&lt;p&gt;
+従業員様を巻き込んだCSR活動により、&lt;strong&gt;社会貢献への意識の醸成&lt;/strong&gt;や、&lt;strong&gt;エンゲージメントの向上&lt;/strong&gt;に繋がります。
+&lt;/p&gt;
+&lt;h2 style=&quot;font-size: 1.6em;&quot;&gt;参加方法&lt;/h2&gt;
+&lt;p&gt;
+4ステップで簡単にご参加いただけます。
+&lt;/p&gt;
+&lt;img src=&quot;/wp-content/uploads/2026/05/R4P_参加方法.png&quot; alt=&quot;&quot;  /&gt;
+&lt;h2 style=&quot;font-size: 1.6em;&quot;&gt;よくあるご質問&lt;/h2&gt;
+&lt;p&gt;
+&lt;strong&gt;Q. どのような不要品が寄付できますか？&lt;/strong&gt;&lt;br&gt;
+A. 本、CD、DVDなどは「キモチと。」、洋服、バッグなどは「Brand Pledge」より寄付できます。
+&lt;/p&gt;
+&lt;p&gt;
+&lt;strong&gt;Q. 従業員への報告会はどのように実施されますか？&lt;/strong&gt;&lt;br&gt;
+A. オンラインまたは対面にて当法人職員が現地の活動についてご報告いたします。
+&lt;/p&gt;
+&lt;h2 style=&quot;font-size: 1.6em;&quot;&gt;お問い合わせ先&lt;/h2&gt;
+&lt;p&gt;
+&lt;strong&gt;認定特定非営利活動法人アクセプト・インターナショナル&lt;/strong&gt;&lt;br&gt;
+担当：コミュニケーション局　法人連携チーム&lt;br&gt;
+E-mail：public_relations@accept-int.org&lt;br&gt;
+電話：03-4500-8161&lt;br&gt;
+&lt;/p&gt;
+&lt;/font&gt;
+&lt;/div&gt;
+&lt;/div&gt;&lt;!-- /l-container__narrow --&gt;
+&lt;/div&gt;&lt;!-- /section-1 --&gt;
+
+【その他】
+・絶対に文章は原案（添付するWord）から変更しないこと
+・コードのみ出力してください（説明文は不要）</div>
+      <button class="copy-btn" onclick="copyPrompt('prompt-news', this)">コピー</button>
+    </div>
+    <div class="note-box">
+      <strong>⚠️ 写真URLについて</strong>
+      変換後のHTMLには画像URLが <code>/wp-content/uploads/YYYY/MM/ファイル名</code> の形でプレースホルダーとして入ります。WordPressにアップロード済みの実際のURLに手動で差し替えてください。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="step-badge">ルール</span> HTMLコード構造のポイント</h2>
+    <ul class="rule-list">
+      <li>カテゴリタグは<span class="tag">&lt;div class="tab"&gt;ニュース&lt;/div&gt;</span></li>
+      <li>タイトルは<span class="tag">&lt;div class="title"&gt;&lt;strong&gt;</span>で囲む</li>
+      <li>日付は<span class="tag">&lt;div align=right&gt;</span>で右寄せ</li>
+      <li>本文全体は<span class="tag">&lt;div align=left&gt;&lt;font size="3"&gt;</span>で囲む</li>
+      <li>大見出しは<span class="tag">&lt;h2 style="font-size: 1.6em;"&gt;</span>、小見出しは<span class="tag">&lt;h3&gt;</span></li>
+      <li>画像は<span class="tag">&lt;img&gt;</span>直置き（divなし）</li>
+      <li>Q&amp;Aは<span class="tag">&lt;p&gt;&lt;strong&gt;Q.～&lt;/strong&gt;&lt;br&gt;A.～&lt;/p&gt;</span>の形</li>
+    </ul>
+  </div>
+
+  </div><!-- /tab-news -->
+
+  <!-- ===== TAB: コラム ===== -->
+  <div class="tab-content" id="tab-column">
+
+  <div class="section">
+    <h2><span class="step-badge">手順</span> 全体の流れ</h2>
+    <ol class="step-list">
+      <li>
+        <strong>Googleドキュメント or Wordで原稿を用意する</strong>
+        <span>コラム記事の原稿が完成した状態であればOK。画像は別途WordPressにアップロード済みであること。</span>
+      </li>
+      <li>
+        <strong>原稿をdocx（Word形式）でダウンロードする</strong>
+        <span>Googleドキュメントの場合：ファイル → ダウンロード → Microsoft Word（.docx）</span>
+      </li>
+      <li>
+        <strong>Claude.ai（無料）を開く</strong>
+        <span><a href="https://claude.ai" target="_blank">https://claude.ai</a> にアクセス。アカウント登録は無料。</span>
+      </li>
+      <li>
+        <strong>下のプロンプトをコピーしてClaude.aiに貼り付け、docxファイルを添付して送信する</strong>
+        <span>「プロンプトをコピー」ボタンを押してClaude.aiに貼り付け、チャット入力欄のクリップマークからdocxを添付してそのまま送信。</span>
+      </li>
+      <li>
+        <strong>Claudeで出力されたHTMLをWordPressに貼り付ける</strong>
+        <span>WordPressの投稿編集画面にてコードを貼り付け。</span>
+      </li>
+      <li>
+        <strong>WordPressのコードにて、写真のパスを差し替える。</strong>
+        <span>各写真について、WordPressの「Add media」から写真を差し替える。</span>
+      </li>
+      <li>
+        <strong>WordPressにてpreviewボタンを確認し、修正・公開する</strong>
+        <span>タイトルやサムネイル設定など、コーディング以外で実施することを忘れないよう注意。</span>
+      </li>
+    </ol>
+  </div>
+
+  <div class="section">
+    <h2><span class="step-badge">プロンプト</span> Claudeへの指示文（コピーして使用）</h2>
+    <div style="position:relative;">
+      <div class="prompt-box" id="prompt-column">添付のdocxファイルを、以下のルールに従ってWordPress用のHTMLコードに変換してください。
+
+<span class="highlight">【見出し・本文ルール】</span>
+・大見出し（セクション見出し）は &lt;h2&gt;見出しテキスト&lt;/h2&gt;
+・小見出しは &lt;h3&gt;見出しテキスト&lt;/h3&gt;
+・本文は &lt;p&gt;タグでブロックごとに囲む
+・太字は &lt;strong&gt;テキスト&lt;/strong&gt;
+・段落内の改行は &lt;br&gt;
+
+<span class="highlight">【リスト・リンク・画像ルール】</span>
+・箇条書きは &lt;ul&gt;&lt;li&gt;項目&lt;/li&gt;&lt;/ul&gt;
+・リンクは &lt;a href="URL"&gt;テキスト&lt;/a&gt;
+・画像は &lt;img src="【画像URL】" alt="" /&gt;（divなし・直置き）
+・画像キャプションがある場合は画像直後に &lt;p style="text-align:center"&gt;▲キャプション&lt;/p&gt;
+・画像URLは /wp-content/uploads/YYYY/MM/【ファイル名】 の形式でプレースホルダーにする
+
+<span class="highlight">【CTAボタンのルール】</span>
+・寄付などの緑ボタンは &lt;div class="single-btn"&gt;&lt;a href="【URL】" class="btn-green"&gt;ボタンテキスト&lt;/a&gt;&lt;/div&gt;
+・ニュースレター登録などのオレンジボタンは &lt;div class="single-btn"&gt;&lt;a href="【URL】" class="btn-orange"&gt;ボタンテキスト&lt;/a&gt;&lt;/div&gt;
+・ボタンの後には &lt;br&gt; を入れる
+・原稿に &lt;b&gt;[adrotate banner="3"]&lt;/b&gt; などのショートコードがある場合はそのまま残す
+
+<span class="highlight">【サンプルコード（このコード構造に必ず従ってください）】</span>
+&lt;h2&gt;アクセプト・アンバサダーとは&lt;/h2&gt;
+&lt;p&gt;アクセプト・アンバサダーは、認定NPO法人アクセプト・インターナショナルの活動を月1,500円（1日50円）から継続的にご支援いただく制度です。&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;紛争地での独自の取り組みは公的な助成金が得にくい分野であるため、個人の皆様からの尊いご寄付があるからこそ成り立っています。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;＜参考＞
+&lt;br&gt;
+&lt;ul&gt;
+&lt;li&gt;アンバサダーの方々の想いを知れる「アンバサダーの声」は&lt;a href=&quot;https://accept-int.org/ambassador-voice/&quot;&gt;こちら&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;当法人の活動報告書・会計報告書については&lt;a href=&quot;https://accept-int.org/outline/#annual_report&quot;&gt;こちら&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/p&gt;
+&lt;div class=&quot;single-btn&quot;&gt;&lt;a href=&quot;https://form.accept-int.org/page-donate_ambassador.php&quot; class=&quot;btn-green&quot;&gt;今すぐアンバサダーになる&lt;/a&gt;&lt;/div&gt;
+&lt;br&gt;
+&lt;h2&gt;継続寄付の重要性&lt;/h2&gt;
+&lt;img src=&quot;/wp-content/uploads/2026/04/graph-8.jpg&quot; alt=&quot;&quot;  /&gt;
+&lt;p&gt;当法人の活動は、アンバサダーの皆様による継続寄付のほか、政府や国連、財団などからの委託・助成金、そして単発のご寄付によって支えられています。&lt;/p&gt;
+&lt;p&gt;アクセプト・アンバサダーとして&lt;strong&gt;「継続寄付」&lt;/strong&gt;をお寄せいただくことで、長期的な事業運営の計画を立てることができます。&lt;/p&gt;
+&lt;div class=&quot;single-btn&quot;&gt;&lt;a href=&quot;https://form.accept-int.org/page-donate_ambassador.php&quot; class=&quot;btn-green&quot;&gt;今すぐアンバサダーになる&lt;/a&gt;&lt;/div&gt;
+&lt;br&gt;
+&lt;h2&gt;アクセプト・アンバサダーへの御礼&lt;/h2&gt;
+&lt;p&gt;アクセプト・アンバサダーにご就任いただいた皆様には、御礼として以下のような機会を設けております。&lt;/p&gt;
+&lt;h3&gt;活動報告&lt;/h3&gt;
+&lt;p&gt;毎月ニュースレターにて、プロジェクトの進捗や成果を写真や動画とともにご報告します。&lt;br&gt;※一般向けの活動報告は受益者のリスク管理上、モザイク処理がなされています。&lt;/p&gt;
+&lt;img src=&quot;/wp-content/uploads/2026/04/return-img1.jpg&quot; alt=&quot;&quot;  /&gt;
+&lt;h3&gt;現地へのメッセージ送付&lt;/h3&gt;
+&lt;p&gt;ソマリアの投降兵やイエメンの戦争捕虜、パレスチナの若手リーダーなどに対して、皆様からの応援のメッセージをお送りします。&lt;/p&gt;
+&lt;img src=&quot;/wp-content/uploads/2026/04/IMG_7660-1.jpg&quot; alt=&quot;&quot;  /&gt;
+&lt;p style=&quot;text-align:center&quot;&gt;▲皆様からのメッセージが現地に届いている様子＠イエメン&lt;/p&gt;
+&lt;div class=&quot;single-btn&quot;&gt;&lt;a href=&quot;https://form.accept-int.org/page-donate_ambassador.php&quot; class=&quot;btn-green&quot;&gt;今すぐアンバサダーになる&lt;/a&gt;&lt;/div&gt;
+&lt;br&gt;
+&lt;h2&gt;よくあるご質問&lt;/h2&gt;
+&lt;h3&gt;アンバサダーとして何か活動しなければいけませんか？&lt;/h3&gt;
+&lt;p&gt;いわゆる大使のような形で何らかの活動を求めるものではありません。&lt;/p&gt;
+&lt;h3&gt;いつでも解約することはできますか？&lt;/h3&gt;
+&lt;p&gt;解約フォームにていつでも承ります。
+&lt;br&gt;
+▶解約フォームは&lt;a href=&quot;https://forms.gle/ExmGVtdkPXpB84vD8&quot;&gt;こちら&lt;/a&gt;
+&lt;/p&gt;
+&lt;div class=&quot;single-btn&quot;&gt;&lt;a href=&quot;https://form.accept-int.org/page-donate_ambassador.php&quot; class=&quot;btn-green&quot;&gt;今すぐアンバサダーになる&lt;/a&gt;&lt;/div&gt;
+&lt;br&gt;
+&lt;h2&gt;アンバサダーをご検討の皆様へ&lt;/h2&gt;
+&lt;img src=&quot;/wp-content/uploads/2024/12/summit-scaled.jpg&quot; alt=&quot;&quot;  /&gt;
+&lt;p&gt;私たちアクセプト・インターナショナルは世界で増大する「憎しみの連鎖」をほどくことでテロや紛争を終わらせ、平和な世界を実現するための独自の活動をしています。&lt;/p&gt;
+[adrotate banner=&quot;3&quot;]
+&lt;div class=&quot;single-btn&quot;&gt;&lt;a href=&quot;https://example.com/newsletter&quot; class=&quot;btn-orange&quot;&gt;紛争地の「今」をお届け！&lt;br&gt;無料の定期ニュースレターに登録する&lt;/a&gt;&lt;/div&gt;
+
+【その他】
+・絶対に文章は原案（添付するWord）から変更しないこと
+・コードのみ出力してください（説明文は不要）</div>
+      <button class="copy-btn" onclick="copyPrompt('prompt-column', this)">コピー</button>
+    </div>
+    <div class="note-box">
+      <strong>⚠️ 写真URL・ボタンURLについて</strong>
+      画像URLはプレースホルダーで入ります。WordPressにアップロード済みの実際のURLに差し替えてください。また、寄付フォームやニュースレター登録などのボタンのURLも実際のものに差し替えてください。
+    </div>
+  </div>
+
+  <div class="section">
+    <h2><span class="step-badge">ルール</span> HTMLコード構造のポイント</h2>
+    <ul class="rule-list">
+      <li>大見出しは<span class="tag">&lt;h2&gt;</span>、小見出しは<span class="tag">&lt;h3&gt;</span></li>
+      <li>本文ブロックは<span class="tag">&lt;p&gt;</span>、太字は<span class="tag">&lt;strong&gt;</span></li>
+      <li>箇条書きは<span class="tag">&lt;ul&gt;&lt;li&gt;</span></li>
+      <li>画像は<span class="tag">&lt;img&gt;</span>直置き（divなし）、キャプションは<span class="tag">&lt;p style="text-align:center"&gt;</span></li>
+      <li>寄付ボタンは<span class="tag">&lt;div class="single-btn"&gt;&lt;a class="btn-green"&gt;</span></li>
+      <li>登録ボタンは<span class="tag">&lt;a class="btn-orange"&gt;</span></li>
+      <li>ショートコード<span class="tag">[adrotate banner="3"]</span>はそのまま残す</li>
+    </ul>
+  </div>
+
+  </div><!-- /tab-column -->
+
+
+
+
+  <div class="footer">Accept International</div>
+
+</div>
+
+<script>
+  function copyPrompt(id, btn) {
+    const box = document.getElementById(id);
+    const text = box.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'コピーしました！';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = 'コピー';
+        btn.classList.remove('copied');
+      }, 2000);
+    });
+  }
+  function switchTab(name, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
